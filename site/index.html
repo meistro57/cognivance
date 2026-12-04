@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cognivance — a public research progress dashboard. Properties vs conditions. Simulation-first, honestly reported.">
+<title>Cognivance — research progress</title>
+<style>
+:root{--bg:#0f1115;--panel:#181b22;--panel2:#202430;--ink:#e8eaee;--muted:#9aa3b2;--accent:#7aa2f7;--ok:#9ece6a;--warn:#e0af68;--err:#f7768e;--line:#2a2f3a;--radius:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#000;padding:8px 12px;border-radius:0 0 8px 0;z-index:99}.skip:focus{left:0}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 80px}
+header.site{margin-bottom:28px}
+h1{font-size:1.9rem;margin:0 0 8px;letter-spacing:-.02em}
+h1 .dot{color:var(--accent)}
+.subtitle{color:var(--muted);margin:0 0 16px;max-width:70ch}
+.badge{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-right:6px}
+.badge.snapshot{border-color:var(--warn);color:var(--warn)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:20px}
+.panel h2{font-size:1.15rem;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.panel h2 .ic{font-size:1.05rem}
+.mission{font-size:1.05rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lens{border:1px solid var(--line);border-radius:var(--radius);padding:14px;background:var(--panel2)}
+.lens h3{margin:0 0 6px}
+.lens .attr{font-size:.8rem;color:var(--muted);font-style:italic}
+.timeline{list-style:none;margin:0;padding:0;position:relative;border-left:2px solid var(--line);margin-left:8px}
+.timeline li{position:relative;padding:0 0 22px 22px}
+.timeline li:last-child{padding-bottom:0}
+.timeline .marker{position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.timeline .ver{font-weight:700}
+.timeline .date{font-size:.8rem;color:var(--muted)}
+.timeline h3{margin:4px 0 4px;font-size:1.05rem}
+.timeline p{margin:4px 0;color:#c6ccd6}
+.tag{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:999px;margin-right:6px;border:1px solid var(--line);color:var(--muted)}
+.tag.sim{color:var(--warn);border-color:var(--warn)}
+.tag.conc{color:var(--accent);border-color:var(--accent)}
+.tag.sup{text-decoration:line-through;color:var(--muted)}
+.failed{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--err);background:rgba(247,118,142,.08);border-radius:0 6px 6px 0;font-size:.9rem}
+.questions li{margin-bottom:8px}
+.evidence-note{border-left:3px solid var(--warn);padding:8px 12px;background:rgba(224,175,104,.08);border-radius:0 6px 6px 0;margin-top:10px}
+.current-work{border-left:3px solid var(--accent);padding:8px 12px;background:rgba(122,162,247,.08);border-radius:0 6px 6px 0}
+.access-not{border-left:3px solid var(--muted);padding:8px 12px;background:var(--panel2);border-radius:0 6px 6px 0;margin-bottom:8px;font-size:.9rem;color:var(--muted)}
+footer{margin-top:36px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site">
+  <h1>Cognivance <span class="dot">·</span> research progress</h1>
+  <p class="subtitle" id="mission">Loading mission…</p>
+  <span class="badge snapshot" id="status-badge">snapshot</span>
+  <span class="badge" id="updated-badge">—</span>
+</header>
+<main id="main">
+  <section class="panel" aria-labelledby="lenses-h">
+    <h2 id="lenses-h"><span class="ic">🔭</span> Two lenses</h2>
+    <div class="grid" id="lenses"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="timeline-h">
+    <h2 id="timeline-h"><span class="ic">🧭</span> Milestone timeline</h2>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <section class="panel" aria-labelledby="ev-h">
+    <h2 id="ev-h"><span class="ic">⚖️</span> Evidence level</h2>
+    <div id="evidence"></div>
+    <div class="current-work" id="current-work"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="oq-h">
+    <h2 id="oq-h"><span class="ic">❓</span> Open questions</h2>
+    <ul class="questions" id="questions"></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="access-h">
+    <h2 id="access-h"><span class="ic">🔒</span> What is not public</h2>
+    <div id="access-not"></div>
+  </section>
+</main>
+<footer id="footer"></footer>
+</div>
+<script>
+(function(){
+  var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  function tag(cls, label){ return '<span class="tag '+esc(cls)+'">'+esc(label)+'</span>'; }
+  function evidenceTag(l){ if(l==='simulation')return tag('sim','simulation'); if(l==='conceptual')return tag('conc','conceptual'); return tag('',''+l); }
+  fetch('milestones.json')
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(d){
+      document.getElementById('mission').textContent = d.mission || '';
+      var updated = document.getElementById('updated-badge');
+      if(d.last_updated) updated.textContent = 'last updated ' + d.last_updated;
+      var statusBadge = document.getElementById('status-badge');
+      statusBadge.textContent = d.status || 'snapshot';
+
+      var lenses = document.getElementById('lenses');
+      (d.lenses||[]).forEach(function(l){
+        var el = document.createElement('div'); el.className='lens';
+        el.innerHTML = '<h3>'+esc(l.name)+'</h3><p>'+esc(l.summary||'')+'</p>'+(l.attribution?'<div class="attr">attribution: '+esc(l.attribution)+'</div>':'');
+        lenses.appendChild(el);
+      });
+
+      var tl = document.getElementById('timeline');
+      (d.milestones||[]).forEach(function(m){
+        var li = document.createElement('li');
+        var statusTag = (m.status==='superseded') ? tag('sup','superseded') : '';
+        var failed = (m.failed_predictions||[]).length ? '<div class="failed"><strong>Failed / corrected:</strong> '+esc(m.failed_predictions.join('; '))+'</div>' : '';
+        li.innerHTML = '<span class="marker" aria-hidden="true"></span>'+
+          '<span class="ver">'+esc(m.version)+'</span> <span class="date">'+esc(m.date||'')+'</span> '+statusTag+
+          '<h3>'+esc(m.title||'')+'</h3>'+
+          '<p>'+esc(m.summary||'')+'</p>'+
+          (m.evidence_level? evidenceTag(m.evidence_level):'')+
+          failed;
+        tl.appendChild(li);
+      });
+
+      var ev = document.getElementById('evidence');
+      var es = d.evidence_summary || {};
+      ev.innerHTML = '<p>Levels present: '+esc((es.levels_present||[]).join(', '))+'</p>'+
+        '<p>Empirical validation: <strong>'+(es.empirical?'yes':'no — not yet')+'</strong></p>'; 
+      ev.insertAdjacentHTML('beforeend','<div class="evidence-note">'+esc(es.note||'')+'</div>');
+
+      var cw = document.getElementById('current-work');
+      var cc = d.current_work || {};
+      cw.innerHTML = '<strong>Current work:</strong> '+esc(cc.version||'—')+' — '+esc(cc.area||'')+
+        ' <span class="badge">public status: '+esc(cc.public_status||'not public')+'</span>'+
+        '<p style="margin:6px 0 0">'+esc(cc.note||'')+'</p>';
+
+      var q = document.getElementById('questions');
+      (d.open_questions||[]).forEach(function(x){ var li=document.createElement('li'); li.textContent=x; q.appendChild(li); });
+
+      var an = document.getElementById('access-not');
+      var items = (d.access_not_public||[]).concat([]);
+      var pub = document.getElementById('access-not');
+      items.forEach(function(x){ pub.insertAdjacentHTML('beforeend','<div class="access-not">'+esc(x)+'</div>'); });
+
+      var footer = document.getElementById('footer');
+      var srcs = (d.public_sources||[]).map(function(s){ return '<a href="'+esc(s.url)+'">'+esc(s.label)+'</a>'; });
+      footer.innerHTML = 'Public sources: '+(srcs.length?srcs.join(' · '):'—')+'<br>Milestone-driven snapshot — not a live export from any private system.';
+    })
+    .catch(function(e){
+      document.getElementById('mission').textContent = 'Failed to load data: '+e.message;
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "project": "Cognivance",
+  "status": "snapshot",
+  "last_updated": "2026-12-04T09:24:00-06:00",
+  "note": "Milestone-driven snapshot. This is NOT a live feed: records are published only when manually approved.",
+  "mission": "Investigate cognition through two independent lenses — properties and conditions — to separate what holds as a stable property of a system from what is merely a contingent condition of its current environment or measurement setup. No consciousness claims and no arbitrary scoring.",
+  "lenses": [
+    {
+      "id": "properties",
+      "name": "Properties lens",
+      "summary": "Asks what the system IS, independent of context: stable, intrinsic characteristics that persist across environments, timescales, and constraints.",
+      "attribution": "Appalachian Hillbilly 43 (public handle)"
+    },
+    {
+      "id": "conditions",
+      "name": "Conditions lens",
+      "summary": "Asks what the system IS IN a given context: contingent features that emerge only under specific boundary, timescale, or viability conditions.",
+      "attribution": "Appalachian Hillbilly 43 (public handle)"
+    }
+  ],
+  "milestones": [
+    {
+      "version": "v0.1",
+      "title": "Framing: properties vs conditions",
+      "date": "2026-11-20",
+      "kind": "conceptual",
+      "evidence_level": "conceptual",
+      "summary": "Initial framing of the research question through the properties/conditions distinction and an early concept mapping.",
+      "status": "complete",
+      "sources": []
+    },
+    {
+      "version": "v0.2",
+      "title": "External review and revision",
+      "date": "2026-11-21",
+      "kind": "review",
+      "evidence_level": "conceptual",
+      "summary": "An external model review of the framing produced a critique that drove a revision cycle of the core concepts.",
+      "status": "complete",
+      "sources": []
+    },
+    {
+      "version": "v0.3",
+      "title": "First simulation: apparent robustness",
+      "date": "2026-12-03",
+      "kind": "experiment",
+      "evidence_level": "simulation",
+      "summary": "A first simulation suggested an integral-style controller appeared to remain robust when a sensor was cut. This apparent robustness was reported and later found to be an artefact, not rejection.",
+      "status": "superseded",
+      "sources": []
+    },
+    {
+      "version": "v0.4",
+      "title": "Second disturbance refutes apparent robustness",
+      "date": "2026-12-04",
+      "kind": "correction",
+      "evidence_level": "simulation",
+      "summary": "A second, independent disturbance test showed the v0.3 appearance of robustness was arithmetic, not genuine disturbance rejection. Seven defective attempt runs were preserved as a failure record, and a final run passed 8 of 8 internal checks. The 8/8 result is a self-consistency report, NOT an independent reproduction.",
+      "status": "complete",
+      "failed_predictions": [
+        "v0.3 claim that the controller was accidentally robust to a cut sensor — withdrawn."
+      ],
+      "sources": []
+    }
+  ],
+  "open_questions": [
+    "Is robustness under disturbance genuine or an artefact? v0.4 refutes the v0.3 appearance, but the question remains open.",
+    "The 8/8 check is an internal self-consistency report; an independent reproduction has not yet been performed.",
+    "All results to date are simulation-only; there is no empirical or physical grounding yet.",
+    "Can the properties/conditions distinction be made operationally testable rather than merely descriptive?"
+  ],
+  "evidence_summary": {
+    "levels_present": ["conceptual", "simulation"],
+    "empirical": false,
+    "note": "No empirical validation has been performed. Simulation results are internal and not yet independently reproduced."
+  },
+  "current_work": {
+    "version": "v0.5",
+    "area": "memory-family research task",
+    "public_status": "not public",
+    "note": "The v0.5 task is internal. Its progress status is not published here and is not asserted on this public site."
+  },
+  "access_not_public": [
+    "Source manuscripts and working notes are not public.",
+    "Private Drive documents, Discord channel contents, internal task identifiers, and collaborator unpublished work are intentionally excluded from this site."
+  ],
+  "public_sources": [
+    {
+      "label": "FIELDWORK research library",
+      "url": "https://meistro57.github.io/fieldwork/",
+      "kind": "public"
+    }
+  ]
+}
