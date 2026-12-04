@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "Cognivance",
   "status": "snapshot",
-  "last_updated": "2026-12-04T09:24:00-06:00",
+  "last_updated": "2026-12-04T17:20:00-06:00",
   "note": "Milestone-driven snapshot. This is NOT a live feed: records are published only when manually approved.",
   "mission": "Investigate cognition through two independent lenses — properties and conditions — to separate what holds as a stable property of a system from what is merely a contingent condition of its current environment or measurement setup. No consciousness claims and no arbitrary scoring.",
   "lenses": [
@@ -62,28 +62,76 @@
         "v0.3 claim that the controller was accidentally robust to a cut sensor — withdrawn."
       ],
       "sources": []
+    },
+    {
+      "version": "v0.5",
+      "title": "Provenance correction, and memory tested as a family",
+      "date": "2026-12-04",
+      "kind": "correction",
+      "evidence_level": "simulation",
+      "summary": "A provenance error was corrected: an earlier note claimed a collaborator's framing document had never been read, but the reading is documented in the transcript one minute before that note was written. The correction is recorded here rather than silently editing the earlier note. The experiment modelled six named memory phenomena across seven small systems and six probes, using exact integer arithmetic with a frozen hash. Six checks passed and two were recorded rather than scored. The result that survived: in a system whose store is evicted, the retrieval probe and the reinstatement probe return different answers, so retrieval is not the same thing as reinstatement.",
+      "status": "complete",
+      "failed_predictions": [
+        "Earlier claim that the collaborator's framing document was never read — retracted; the document was delivered and read.",
+        "A probe was found to silently require a working read channel, folding the storage question into the history question. Recorded as a self-measured confound, not a result."
+      ],
+      "sources": []
+    },
+    {
+      "version": "v0.6",
+      "title": "Continuity under transformation: one experiment run, four designed",
+      "date": "2026-12-04",
+      "kind": "experiment",
+      "evidence_level": "simulation",
+      "summary": "Five experiments were requested; one was executed. The main result is negative and is about the measuring instrument rather than the systems: a blind reconstruction was indistinguishable from a system that had never held the history at all, on five of six probes. That means the probe could not tell 'rebuilt the same thing' from 'never had it', which is a failure of the operationalisation, not evidence that continuity survived. Four further experiments were designed but not run and are not presented as results.",
+      "status": "complete",
+      "failed_predictions": [
+        "The v0.6 instrument was expected to separate blind reconstruction from never-had-history. It did not: both scored identically on five of six probes.",
+        "Two earlier runs of this experiment produced passes that were withdrawn after the instrument was found defective."
+      ],
+      "sources": []
+    },
+    {
+      "version": "v0.7",
+      "title": "Which update rule produced this behaviour — and what that question costs",
+      "date": "2026-12-04",
+      "kind": "experiment",
+      "evidence_level": "simulation",
+      "summary": "Asked whether an observed behaviour identifies the learning rule that produced it, using a published information-theoretic measure of evidence per trial (the measure is a published result; this project applied it, and claims no original theorem). Four scalar update rules were compared under exact arithmetic with predictions frozen before the run. Four of eight predictions passed and four failed. The main failure is the finding: the project predicted two rules would be behaviourally indistinguishable, and they were not. Behaviour separates competing mechanisms whenever the mechanisms actually produce different output values, so the published zero-information case is a property of a specific experimental design, not a general property of observing behaviour. A second result explains earlier work: an earlier milestone found many systems non-identifiable, but that arose because its probes recorded coarse labels such as same or different rather than the measured values themselves.",
+      "status": "complete",
+      "failed_predictions": [
+        "Predicted two update rules would be behaviourally indistinguishable — refuted; every pair produced a different exact value at every tested parameter.",
+        "Predicted a variant rule would be separable only with an extra probe — refuted; it was separable without it.",
+        "Predicted the noise threshold at which the channel carries no information was one half — refuted; the correct threshold for the declared channel is twenty twenty-firsts. The frozen prediction is preserved as written and the corrected value is reported separately.",
+        "A finite-sample bound was predicted for every distinguishable pair. It was NOT computed: every pair was infinitely distinguishable under a noiseless channel, which makes the ratio undefined. This is an uncomputed check, not a measured failure."
+      ],
+      "sources": []
     }
   ],
   "open_questions": [
     "Is robustness under disturbance genuine or an artefact? v0.4 refutes the v0.3 appearance, but the question remains open.",
-    "The 8/8 check is an internal self-consistency report; an independent reproduction has not yet been performed.",
+    "The 8/8 check in v0.4 is an internal self-consistency report; an independent reproduction has not yet been performed.",
     "All results to date are simulation-only; there is no empirical or physical grounding yet.",
-    "Can the properties/conditions distinction be made operationally testable rather than merely descriptive?"
+    "Can the properties/conditions distinction be made operationally testable rather than merely descriptive?",
+    "v0.7 showed that a probe reporting coarse categories discards the evidence that would distinguish competing mechanisms. Which earlier conclusions depend on that loss, and can they be re-run with value-level readout?",
+    "v0.6's continuity instrument could not separate reconstruction from never-had-history. Finding a probe that can is still open.",
+    "If discriminability is a property of the claim, the mechanism family and the design together, is there any level at which a constraint is not design-relative — or was 'property' always the wrong word?"
   ],
   "evidence_summary": {
     "levels_present": ["conceptual", "simulation"],
     "empirical": false,
-    "note": "No empirical validation has been performed. Simulation results are internal and not yet independently reproduced."
+    "note": "No empirical validation has been performed. Simulation results are internal and are not independent replication. Measured quantities that are infinite because a channel was modelled as noiseless are artefacts of that modelling choice and are not evidence that real identification is easy; where noise was added, discriminability collapsed by four orders of magnitude."
   },
   "current_work": {
-    "version": "v0.5",
-    "area": "memory-family research task",
-    "public_status": "not public",
-    "note": "The v0.5 task is internal. Its progress status is not published here and is not asserted on this public site."
+    "version": "v0.7",
+    "area": "Identifiability of learning rules from observed behaviour",
+    "public_status": "summary published",
+    "note": "Latest milestone reached v0.7. Predictions were frozen and hashed before execution, four passed and four failed, and every failure is published above rather than quietly revised. The information-theoretic framework applied is cited to its published source; this project claims no original theorem, no physical result, and no claim about consciousness."
   },
   "access_not_public": [
     "Source manuscripts and working notes are not public.",
-    "Private Drive documents, Discord channel contents, internal task identifiers, and collaborator unpublished work are intentionally excluded from this site."
+    "Private Drive documents, Discord channel contents, internal task identifiers, and collaborator unpublished work are intentionally excluded from this site.",
+    "Experiment scripts, logs and full notes are not published; only the summaries of research milestones that have been reviewed appear here."
   ],
   "public_sources": [
     {
