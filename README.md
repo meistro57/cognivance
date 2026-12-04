@@ -27,6 +27,15 @@ To publish a new milestone: edit `site/milestones.json`, run
 
 ## Honesty about evidence
 
-All results to date are **simulation**, with no empirical validation. The v0.4 correction
-refutes the v0.3 apparent-robustness claim; the final 8-check result is a self-consistency
-report, **not** an independent reproduction.
+All results to date are **simulation**, with no empirical validation and no independent
+replication. The v0.4 correction refutes the v0.3 apparent-robustness claim; its final 8-check
+result is a self-consistency report, **not** an independent reproduction.
+
+v0.7 reports **four of eight frozen predictions failed**. The failures are published rather
+than revised away. One predicted check — a finite-sample bound — was never computable because
+every pair was infinitely distinguishable under a noiseless channel; it is recorded as
+**uncomputed**, not as a measured failure. Infinite discriminability in that model is an
+artefact of the noiseless assumption: adding realistic noise collapsed discriminability by
+four orders of magnitude.
+
+No consciousness claims are made anywhere in this project.
