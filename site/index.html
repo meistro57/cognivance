@@ -4,106 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Cognivance — a public research progress dashboard. Properties vs conditions. Simulation-first, honestly reported.">
-<title>Cognivance 🐝 — research progress</title>
+<meta name="theme-color" content="#120c07" />
+<title>Cognivance — research progress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
 :root{
-  /* beehive palette — the hive dashboard family (GitHub-dark + honey amber) */
-  --bg:#0d1117; --panel:#161b22; --panel2:#1c232e; --line:#2d333b;
-  --ink:#e6edf3; --muted:#8b949e; --amber:#f0b429; --green:#3fb950;
-  --red:#f85149; --blue:#58a6ff; --purple:#bc8cff; --cyan:#39c5cf;
-  --radius:12px;
+  /* beehive palette — Grommet's Hive Library family (honey + wax on warm dark) */
+  --bg:#120c07; --bg-2:#1b120a; --ink-dark:#1a1008;
+  --honey:#f2a93b; --honey-2:#ffd27a; --amber:#e07b1a;
+  --wax:#f6e9d2; --muted:#c9b595; --violet:#9b7bea; --violet-2:#b9a0f5; --violet-bg:#1c1426;
+  --surface:rgba(255,190,90,.045); --surface-hi:rgba(255,190,90,.08);
+  --line:rgba(242,169,59,.18); --line-hi:rgba(242,169,59,.45);
+  --ok:#7fd18f; --err:#ff7b72;
+  --radius:20px; --ease:cubic-bezier(.2,.8,.2,1);
+  --hex:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0% 50%);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  -webkit-font-smoothing:antialiased;
-  /* faint honeycomb watermark — hex cells, very low opacity */
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0l24 14v28L28 56 4 42V14z' fill='none' stroke='%23f0b429' stroke-opacity='0.05' stroke-width='1'/%3E%3Cpath d='M28 50l24 14v28L28 106 4 92V64z' fill='none' stroke='%23f0b429' stroke-opacity='0.05' stroke-width='1'/%3E%3C/svg%3E");
-  background-attachment:fixed;
+  margin:0;background:var(--bg);color:var(--wax);
+  font:16px/1.6 'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;min-height:100vh;
 }
-a{color:var(--amber);text-decoration:none}a:hover{text-decoration:underline}
-a:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:3px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--amber);color:#0d1117;padding:8px 12px;border-radius:0 0 8px 0;z-index:99;font-weight:600}.skip:focus{left:0}
-.wrap{max-width:960px;margin:0 auto;padding:24px 16px 80px}
-header.site{margin-bottom:28px}
-h1{font-size:1.9rem;margin:0 0 8px;letter-spacing:-.02em}
-h1 .hex{display:inline-block;width:.92em;height:1em;margin-right:.25em;vertical-align:-0.08em;
-  background:var(--amber);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);opacity:.9}
-h1 .dot{color:var(--amber)}
-.subtitle{color:var(--muted);margin:0 0 16px;max-width:70ch}
-.badge{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-right:6px}
-.badge.snapshot{border-color:var(--amber);color:var(--amber)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:20px;
-  position:relative;overflow:hidden}
-.panel::before{content:"";position:absolute;top:0;right:0;width:72px;height:72px;opacity:.07;
-  background:var(--amber);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transform:translate(20%,-20%)}
-.panel h2{font-size:1.15rem;margin:0 0 14px;display:flex;align-items:center;gap:8px;color:var(--ink)}
-.panel h2 .ic{font-size:1.05rem;filter:drop-shadow(0 0 6px rgba(240,180,41,.35))}
+/* hive background: honey glow from the top + darkening edges + noise */
+.vignette{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(70% 55% at 50% 0%, rgba(242,169,59,0.10), transparent 70%),
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0,0,0,0.65) 100%);
+}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:28px 20px 80px}
+a{color:var(--honey-2);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--honey);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:300;padding:10px 16px;border-radius:999px;background:var(--honey);color:var(--ink-dark);font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px;color:var(--ink-dark)}
+header.site{margin-bottom:32px;padding-top:8px}
+h1{font-family:'Fraunces',Georgia,serif;font-size:2.1rem;margin:0 0 10px;letter-spacing:-.01em}
+h1 .hexmark{display:inline-block;width:.72em;height:.8em;margin-right:.3em;vertical-align:.04em;background:var(--honey);clip-path:var(--hex);box-shadow:0 0 14px var(--honey)}
+h1 .dot{color:var(--honey)}
+.subtitle{color:var(--muted);margin:0 0 18px;max-width:70ch;font-size:19px;line-height:1.65}
+.badge{display:inline-block;font-size:.75rem;padding:3px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-right:6px}
+.badge.snapshot{border-color:var(--honey);color:var(--honey)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-bottom:22px;backdrop-filter:blur(2px)}
+.panel h2{font-size:1.2rem;margin:0 0 16px;display:flex;align-items:center;gap:12px;color:var(--wax)}
+.panel h2 .hexmark{width:16px;height:18px;flex-shrink:0;background:var(--honey);clip-path:var(--hex);box-shadow:0 0 12px rgba(242,169,59,.6)}
+.panel h2 .ic{font-size:1.05rem}
 .mission{font-size:1.05rem}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.lens{border:1px solid var(--line);border-radius:var(--radius);padding:14px;background:var(--panel2);
-  border-top:2px solid var(--amber)}
-.lens h3{margin:0 0 6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lens{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--surface-hi);border-top:2px solid var(--honey)}
+.lens h3{margin:0 0 6px;font-family:'Fraunces',Georgia,serif}
 .lens .attr{font-size:.8rem;color:var(--muted);font-style:italic}
-.timeline{list-style:none;margin:0;padding:0;position:relative;border-left:2px solid var(--line);margin-left:8px}
-.timeline li{position:relative;padding:0 0 22px 22px}
+.timeline{list-style:none;margin:0;padding:0;position:relative;border-left:2px solid var(--line);margin-left:10px}
+.timeline li{position:relative;padding:0 0 24px 26px}
 .timeline li:last-child{padding-bottom:0}
-.timeline .marker{position:absolute;left:-9px;top:4px;width:16px;height:18px;
-  background:var(--amber);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
-  filter:drop-shadow(0 0 5px rgba(240,180,41,.5))}
-.timeline .ver{font-weight:700;color:var(--amber)}
-.timeline .date{font-size:.8rem;color:var(--muted)}
-.timeline h3{margin:4px 0 4px;font-size:1.05rem}
-.timeline p{margin:4px 0;color:#b9c2cf}
-.tag{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:999px;margin-right:6px;border:1px solid var(--line);color:var(--muted)}
-.tag.sim{color:var(--amber);border-color:var(--amber)}
-.tag.conc{color:var(--blue);border-color:var(--blue)}
+.timeline .marker{position:absolute;left:-10px;top:5px;width:18px;height:20px;background:var(--honey);clip-path:var(--hex);box-shadow:0 0 10px rgba(242,169,59,.55)}
+.timeline .ver{font-weight:700;color:var(--honey)}
+.timeline .date{font-size:.8rem;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.timeline h3{margin:5px 0 4px;font-size:1.08rem;font-family:'Fraunces',Georgia,serif}
+.timeline p{margin:4px 0;color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;padding:2px 10px;border-radius:999px;margin-right:6px;border:1px solid var(--line);color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:.05em}
+.tag.sim{color:var(--honey);border-color:var(--honey)}
+.tag.conc{color:var(--violet-2);border-color:var(--violet)}
 .tag.sup{text-decoration:line-through;color:var(--muted)}
-.failed{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--red);background:rgba(248,81,73,.08);border-radius:0 6px 6px 0;font-size:.9rem}
-.questions li{margin-bottom:8px}
-.evidence-note{border-left:3px solid var(--amber);padding:8px 12px;background:rgba(240,180,41,.08);border-radius:0 6px 6px 0;margin-top:10px}
-.current-work{border-left:3px solid var(--blue);padding:8px 12px;background:rgba(88,166,255,.08);border-radius:0 6px 6px 0}
-.access-not{border-left:3px solid var(--muted);padding:8px 12px;background:var(--panel2);border-radius:0 6px 6px 0;margin-bottom:8px;font-size:.9rem;color:var(--muted)}
-footer{margin-top:36px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
-footer .bee{color:var(--amber)}
-@media(max-width:680px){.grid{grid-template-columns:1fr}h1{font-size:1.5rem}}
+.failed{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--err);background:rgba(255,123,114,.08);border-radius:0 8px 8px 0;font-size:.9rem}
+.questions li{margin-bottom:8px;color:var(--muted)}
+.questions li::marker{color:var(--honey)}
+.evidence-note{border-left:3px solid var(--honey);padding:10px 14px;background:rgba(242,169,59,.07);border-radius:0 8px 8px 0;margin-top:12px}
+.current-work{border-left:3px solid var(--violet);padding:10px 14px;background:rgba(155,123,234,.08);border-radius:0 8px 8px 0}
+.access-not{border-left:3px solid var(--muted);padding:10px 14px;background:var(--surface-hi);border-radius:0 8px 8px 0;margin-bottom:8px;font-size:.9rem;color:var(--muted)}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:18px}
+footer .hexmark{display:inline-block;width:.6em;height:.66em;vertical-align:-.04em;background:var(--honey);clip-path:var(--hex)}
+@media(max-width:680px){.grid{grid-template-columns:1fr}h1{font-size:1.6rem}}
 </style>
 </head>
 <body>
+<div class="vignette" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="site">
-  <h1><span class="hex" aria-hidden="true"></span>Cognivance <span class="dot">·</span> research progress</h1>
+  <h1><span class="hexmark" aria-hidden="true"></span>Cognivance <span class="dot">·</span> research progress</h1>
   <p class="subtitle" id="mission">Loading mission…</p>
   <span class="badge snapshot" id="status-badge">snapshot</span>
   <span class="badge" id="updated-badge">—</span>
 </header>
 <main id="main">
   <section class="panel" aria-labelledby="lenses-h">
-    <h2 id="lenses-h"><span class="ic">🔭</span> Two lenses</h2>
+    <h2 id="lenses-h"><span class="hexmark" aria-hidden="true"></span>Two lenses</h2>
     <div class="grid" id="lenses"></div>
   </section>
 
   <section class="panel" aria-labelledby="timeline-h">
-    <h2 id="timeline-h"><span class="ic">🧭</span> Milestone timeline</h2>
+    <h2 id="timeline-h"><span class="hexmark" aria-hidden="true"></span>Milestone timeline</h2>
     <ol class="timeline" id="timeline"></ol>
   </section>
 
   <section class="panel" aria-labelledby="ev-h">
-    <h2 id="ev-h"><span class="ic">⚖️</span> Evidence level</h2>
+    <h2 id="ev-h"><span class="hexmark" aria-hidden="true"></span>Evidence level</h2>
     <div id="evidence"></div>
     <div class="current-work" id="current-work"></div>
   </section>
 
   <section class="panel" aria-labelledby="oq-h">
-    <h2 id="oq-h"><span class="ic">❓</span> Open questions</h2>
+    <h2 id="oq-h"><span class="hexmark" aria-hidden="true"></span>Open questions</h2>
     <ul class="questions" id="questions"></ul>
   </section>
 
   <section class="panel" aria-labelledby="access-h">
-    <h2 id="access-h"><span class="ic">🔒</span> What is not public</h2>
+    <h2 id="access-h"><span class="hexmark" aria-hidden="true"></span>What is not public</h2>
     <div id="access-not"></div>
   </section>
 </main>
